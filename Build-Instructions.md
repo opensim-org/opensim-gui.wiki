@@ -1,11 +1,13 @@
 # Build Instructions
 
-* [Windows](https://github.com/opensim-org/opensim-gui/wiki/_new#windows)
-  * [Build Instructions](https://github.com/opensim-org/opensim-gui/wiki/_new#build-instructions-1)
-  * [Troubleshooting](https://github.com/opensim-org/opensim-gui/wiki/_new#troubleshooting)
+* [Windows](https://github.com/opensim-org/opensim-gui/wiki/Build-Instructions#windows)
+  * [Build Instructions](https://github.com/opensim-org/opensim-gui/wiki/Build-Instructions#build-instructions-1)
+  * [Configuration](https://github.com/opensim-org/opensim-gui/wiki/Build-Instructions#configuration-1)
+  * [Troubleshooting](https://github.com/opensim-org/opensim-gui/wiki/Build-Instructions#troubleshooting-1)
 * [Linux (Ubuntu)](https://github.com/opensim-org/opensim-gui/wiki/_new#linux-ubuntu)
-  * [Build Instructions](https://github.com/opensim-org/opensim-gui/wiki/_new#build-instructions-2)
-  * [Troubleshooting](https://github.com/opensim-org/opensim-gui/wiki/_new#troubleshooting-1)
+  * [Build Instructions](https://github.com/opensim-org/opensim-gui/wiki/Build-Instructions#build-instructions-2)
+  * [Configuration](https://github.com/opensim-org/opensim-gui/wiki/Build-Instructions#configuration-2)
+  * [Troubleshooting](https://github.com/opensim-org/opensim-gui/wiki/Build-Instructions#troubleshooting-2)
 * Mac (Upcoming)
 
 # Windows
@@ -14,6 +16,8 @@ Note: Tested on Windows 10 and Windows 11.
 
 ## Build Instructions:
 
+Note: Tested on Windows 10 and Windows 11.
+
 1. Download the build script from [here](https://gist.github.com/AlbertoCasasOrtiz/f54a321faf2a4f2a04fb99e5d579a6f0).
 
 2. Open Windows PowerShell as Administrator and execute the script as follows:
@@ -21,6 +25,22 @@ Note: Tested on Windows 10 and Windows 11.
     `& 'opensim-windows-build-script.ps1'`
 
 3. Wait until the building process has finished.
+
+## Configuration:
+
+1. **Casadi/Tropter**:
+
+    * You can enable or disable Moco by setting the options `OPENSIM_WITH_CASADI` and `OPENSIM_WITH_TROPTER` to `on` or `off` in cmake. (You have to do this for both, opensim-core and opensim-core-dependencies).
+
+2. **Build type**:
+
+    * You can change the debug type by changing the --config value in cmake. The values allowed are:
+        * **Debug:** debugger symbols. No optimizations (more than 10x slower). Library names end with _d.
+        * **Release:** No debugger symbols. Optimized.
+        * **RelWithDebInfo:** Debugger symbols. Optimized. Bigger but not slower than Release. Choose this if unsure.
+        * **MinSizeRel:** Minimum size. Optimized.
+
+    * Note: The same build type should be used for opensim-core and opensim-core-dependencies to avoid mysterious errors.
 
 ## Troubleshooting:
 
@@ -53,6 +73,22 @@ Note: Tested on Ubuntu 18.04. These instructions should work for other distribut
     `./opensim-linux-build-script.sh`
 
 5. Wait until the building process has finished.
+
+## Configuration:
+
+1. **Casadi/Tropter**:
+
+    * You can enable or disable Moco by setting the options `OPENSIM_WITH_CASADI` and `OPENSIM_WITH_TROPTER` to `on` or `off` in cmake. (You have to do this for both, opensim-core and opensim-core-dependencies).
+
+2. **Build type**:
+
+    * You can change the debug type by changing the --config value in cmake. The values allowed are:
+        * **Debug:** debugger symbols. No optimizations (more than 10x slower). Library names end with _d.
+        * **Release:** No debugger symbols. Optimized.
+        * **RelWithDebInfo:** Debugger symbols. Optimized. Bigger but not slower than Release. Choose this if unsure.
+        * **MinSizeRel:** Minimum size. Optimized.
+
+    * Note: The same build type should be used for opensim-core and opensim-core-dependencies to avoid mysterious errors.
 
 ## Troubleshooting:
 
