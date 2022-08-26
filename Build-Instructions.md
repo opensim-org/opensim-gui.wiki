@@ -2,12 +2,12 @@
 
 * [Windows](https://github.com/opensim-org/opensim-gui/wiki/Build-Instructions#windows)
   * [Build Instructions](https://github.com/opensim-org/opensim-gui/wiki/Build-Instructions#build-instructions-1)
+  * [Configuration](https://github.com/opensim-org/opensim-gui/wiki/Build-Instructions#configuration)
+  * [Troubleshooting](https://github.com/opensim-org/opensim-gui/wiki/Build-Instructions#troubleshooting)
+* [Linux (Ubuntu)](https://github.com/opensim-org/opensim-gui/wiki/Build-Instructions#linux-ubuntu)
+  * [Build Instructions](https://github.com/opensim-org/opensim-gui/wiki/Build-Instructions#build-instructions-2)
   * [Configuration](https://github.com/opensim-org/opensim-gui/wiki/Build-Instructions#configuration-1)
   * [Troubleshooting](https://github.com/opensim-org/opensim-gui/wiki/Build-Instructions#troubleshooting-1)
-* [Linux (Ubuntu)](https://github.com/opensim-org/opensim-gui/wiki/_new#linux-ubuntu)
-  * [Build Instructions](https://github.com/opensim-org/opensim-gui/wiki/Build-Instructions#build-instructions-2)
-  * [Configuration](https://github.com/opensim-org/opensim-gui/wiki/Build-Instructions#configuration-2)
-  * [Troubleshooting](https://github.com/opensim-org/opensim-gui/wiki/Build-Instructions#troubleshooting-2)
 * Mac (Upcoming)
 
 # Windows
