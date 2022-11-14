@@ -1,20 +1,27 @@
-# Build Instructions
+This page provides with Build Scripts for Windows, MacOS and Linux (Ubuntu and Debian). The scripts take care of downloading, building and installing OpenSim GUI and all of its dependencies.
 
-* [Windows](https://github.com/opensim-org/opensim-gui/wiki/Build-Instructions#windows)
-  * [Build Instructions](https://github.com/opensim-org/opensim-gui/wiki/Build-Instructions#build-instructions-1)
-  * [Configuration](https://github.com/opensim-org/opensim-gui/wiki/Build-Instructions#configuration)
-  * [Troubleshooting](https://github.com/opensim-org/opensim-gui/wiki/Build-Instructions#troubleshooting)
-* [Linux (Ubuntu)](https://github.com/opensim-org/opensim-gui/wiki/Build-Instructions#linux-ubuntu)
-  * [Build Instructions](https://github.com/opensim-org/opensim-gui/wiki/Build-Instructions#build-instructions-2)
-  * [Configuration](https://github.com/opensim-org/opensim-gui/wiki/Build-Instructions#configuration-1)
-  * [Troubleshooting](https://github.com/opensim-org/opensim-gui/wiki/Build-Instructions#troubleshooting-1)
-* Mac (Upcoming)
+For each platform you will find: build instructions, a configuration section, and a troubleshooting section with solutions to the most common problems we have identified. If you find an error in the build scripts or have any problem while executing them that is not addressed in the troubleshooting sections, please submit an [Issue](https://github.com/opensim-org/opensim-gui/issues).
 
-# Windows
+## Table of Contents
 
-Note: Tested on Windows 10 and Windows 11.
+* [Windows](#windows)
+  * [Build Instructions](#build-instructions)
+  * [Configuration](#configuration)
+  * [Troubleshooting](#troubleshooting)
+* [Linux](#linux)
+  * [Build Instructions](#build-instructions-1)
+  * [Configuration](#configuration-1)
+  * [Troubleshooting](#troubleshooting-1)
+* [MacOS](#macos)
+  * [Build Instructions](#build-instructions-2)
+  * [Configuration](#configuration-2)
+  * [Troubleshooting](#troubleshooting-2)
 
-## Build Instructions:
+## Windows
+
+Note: Tested on Windows 10 and Windows 11. These instructions should work for other versions with some modifications (e.g., package manager, package names, etc).
+
+### Build Instructions:
 
 Note: Tested on Windows 10 and Windows 11.
 
@@ -26,7 +33,7 @@ Note: Tested on Windows 10 and Windows 11.
 
 3. Wait until the building process has finished.
 
-## Configuration:
+### Configuration:
 
 1. **Casadi/Tropter**:
 
@@ -42,7 +49,7 @@ Note: Tested on Windows 10 and Windows 11.
 
     * Note: The same build type should be used for opensim-core and opensim-core-dependencies to avoid mysterious errors.
 
-## Troubleshooting:
+### Troubleshooting:
 
 1. **Running scripts is disabled on the system:**
 
@@ -54,17 +61,17 @@ Note: Tested on Windows 10 and Windows 11.
 
         In PowerShell, as Administrator, you can allow execution of scripts with the following command
 
-          Set-ExecutionPolicy Unrestricted -Scope CurrentUser
+        `Set-ExecutionPolicy Unrestricted -Scope CurrentUser`
 
         Once you are done, you can set the policy back to default (Recommended):
 
-          Set-ExecutionPpolicy Restricted -Scope CurrentUser
+        `Set-ExecutionPpolicy Restricted -Scope CurrentUser`
 
-# Linux (Ubuntu)
+## Linux
 
 Note: Tested on Ubuntu 18.04, 20.04 and 22.04, and Debian 10 and 11. These instructions should work for other distributions with some modifications (e.g., package manager, package names, etc).
 
-## Build Instructions:
+### Build Instructions:
 
 1. Download the build script from [here](https://gist.github.com/AlbertoCasasOrtiz/6e4dce4cb8448e4989e33dae741df948).
 
@@ -74,7 +81,7 @@ Note: Tested on Ubuntu 18.04, 20.04 and 22.04, and Debian 10 and 11. These instr
 
 5. Wait until the building process has finished.
 
-## Configuration:
+### Configuration:
 
 1. **Build type**:
 
@@ -103,47 +110,111 @@ Note: Tested on Ubuntu 18.04, 20.04 and 22.04, and Debian 10 and 11. These instr
     * Example: `./opensim-linux-build-script.sh -s`
 
 
-## Troubleshooting:
+### Troubleshooting:
 
 1. **Permission denied:**
 
     * **Error message**:
 
-          bash: ./opensim-linux-build-script.sh: Permission denied
+        `bash: ./opensim-linux-build-script.sh: Permission denied`
 
     * **Solution**: Grant execution permission to the script:
 
-          chmod 777 opensim-linux-build-script.sh
+        `sudo chmod +x opensim-linux-build-script.sh`
 
-2. **Failed to load libraries when starting opensim after build:**
 
-    * **Error message**:
+2. **Failed to load libraries when executing opensim after build:**
+    * **Error message**: `Error: While executing opensim once installed: Failed to load one or more dynamic libraries for OpenSim. java.langUnsatisfiedLinkError: /opt/opensim-gui/sdk/lib/libosimJavaJNI.so: libadolc.so.2: cannot open shared object file: No such file or directory.`
 
-          Error: While executing opensim once installed: Failed to load one or more dynamic libraries for OpenSim.
-          java.langUnsatisfiedLinkError: /opt/opensim-gui/sdk/lib/libosimJavaJNI.so: libadolc.so.2: cannot open shared object file: No such file or directory.
+    * **Solution**: Add the following two lines to the beginning of the file: `/opt/opensim-gui/bin/opensim`.
 
-    * **Solution**:
-
-      Add the following two lines to the beginning of the file: `/opt/opensim-gui/bin/opensim`.
-
-          export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/home/<user>/opensim-workspace/opensim-core-dependencies/adol-c/lib64
-          export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/home/<user>/opensim-workspace/opensim-core-dependencies/ipopt/lib
+        `export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/home/<user>/opensim-workspace/opensim-core-dependencies/adol-c/lib64`
+		
+        `export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/home/<user>/opensim-workspace/opensim-core-dependencies/ipopt/lib`
 
 3. **Build process is consuming more virtual memory than available**:
 
     * **Error message**: The error message can be different depending of your OS. Here are examples of error messages in Ubuntu an Debian.
 
-            killed: signal terminated program cc1plus
-            virtual memory exhausted: Cannot allocate memory
+         `killed: signal terminated program cc1plus`
+
+         `virtual memory exhausted: Cannot allocate memory`
 
         Additionally, you can confirm that the error is caused by the build process consuming too much virtual memory by executing the following command:
 
-            `sudo dmesg | grep cc1plus`.
+        `sudo dmesg | grep cc1plus`
+
         The following line should appear (among others):
 
-            Out of memory: Killed process <process-number> (cc1plus)...
+        `Out of memory: Killed process <process-number> (cc1plus)...`
 
     * **Solution**: The most probable scenarios when this error appears are:
 
       * You are using more jobs when executing the build script (`-j` flag) than your system can afford. Increasing the number of jobs increases the virtual memory consumption of the build process. The solution in this case is to decrease the number of jobs. Remember that in our script, the default number of jobs is 4, so you may need to set it to a lower value.
       * You have low virtual memory (RAM) available. The solution in this case is to increase the memory of your machine (this should be easy if your are building OpenSim in a virtual machine)
+
+## MacOS
+
+Note: Tested on MacOS 11 (Big Sur). These instructions should work for other Mac versions with some modifications (e.g., package names, etc).
+
+### Build Instructions:
+
+1. Download the build script from [here](https://gist.github.com/AlbertoCasasOrtiz/ac56f095ede9094e1c58b1c1baadc89c).
+
+2. Open terminal and execute the script as follows:
+
+    `./opensim-macos-build-script.sh`
+
+5. Wait until the building process has finished.
+
+### Configuration:
+
+1. **Build type**:
+
+    * You can change the debug type by setting the `-d` flag value. The values allowed are:
+        * **Debug:** debugger symbols. No optimizations (more than 10x slower). Library names end with _d.
+        * **Release:** No debugger symbols. Optimized.
+        * **RelWithDebInfo:** Debugger symbols. Optimized. Bigger but not slower than Release. Choose this if unsure.
+        * **MinSizeRel:** Minimum size. Optimized.
+
+    * The default value is `Release`.
+
+    * Example: `./opensim-macos-build-script.sh -dRelease`
+
+2. **Number of jobs (threads) used to build**:
+
+    * You can change the number of jobs used to build by setting the `-j` flag value. The values allowed are integer numbers >=1.
+
+    * The default value is `4`.
+
+    * Example: `./opensim-macos-build-script.sh -j4`
+
+3. **Casadi/Tropter**:
+
+    * You can disable Moco build by setting the `-s` flag. This flag takes no arguments.
+
+    * Example: `./opensim-macos-build-script.sh -s`
+
+### Troubleshooting:
+
+1. **Permission denied:**
+
+    * **Error message**:
+
+        `zsh: Permission denied ./opensim-macos-build-script.sh`
+
+    * **Solution**: Grant execution permission to the script:
+
+        `sudo chmod +x opensim-macos-build-script.sh`
+
+2. **Need sudo access on macOS:**
+
+    * **Error message**:
+
+        `Need sudo access on macOS (e.g. the user <user-name> needs to be an Administrator)!`
+
+    * **Solution:** Execute the following command to have `sudo` access:
+
+        `sudo su -- <user-name>`
+
+        Where `<user-name>` is the username logged in on your machine.
