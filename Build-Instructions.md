@@ -128,9 +128,9 @@ Note: Tested on Ubuntu 18.04, 20.04 and 22.04, and Debian 10 and 11. These instr
 
     * **Solution**: Add the following two lines to the beginning of the file: `/opt/opensim-gui/bin/opensim`.
 
-        `export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/home/<user>/opensim-workspace/opensim-core-dependencies/adol-c/lib64`
+        `export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/home/<user>/opensim-workspace/opensim-core-dependencies-install/adol-c/lib64`
 		
-        `export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/home/<user>/opensim-workspace/opensim-core-dependencies/ipopt/lib`
+        `export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/home/<user>/opensim-workspace/opensim-core-dependencies-install/ipopt/lib`
 
 3. **Build process is consuming more virtual memory than available**:
 
