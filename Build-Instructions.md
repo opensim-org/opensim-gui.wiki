@@ -139,7 +139,7 @@ Note: Tested on Ubuntu 18.04, 20.04 and 22.04, and Debian 10 and 11. These instr
 
     * The default values are `main` for opensim-core and `master` for opensim-gui.
 
-    * Example: `./opensim-core-linux-build-script.sh -cmain -gmaster`
+    * Example: `./opensim-linux-build-script.sh -cmain -gmaster`
 
 
 ### Troubleshooting:
@@ -235,7 +235,7 @@ Note: Tested on MacOS 11 (Big Sur). These instructions should work for other Mac
 
     * The default values are `main` for opensim-core and `master` for opensim-gui.
 
-    * Example: `./opensim-core-linux-build-script.sh -cmain -gmaster`
+    * Example: `./opensim-macos-build-script.sh -cmain -gmaster`
 
 ### Troubleshooting:
 
