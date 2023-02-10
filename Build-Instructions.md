@@ -35,19 +35,41 @@ Note: Tested on Windows 10 and Windows 11.
 
 ### Configuration:
 
-1. **Casadi/Tropter**:
+1. **Build type**:
 
-    * You can enable or disable Moco by setting the options `OPENSIM_WITH_CASADI` and `OPENSIM_WITH_TROPTER` to `on` or `off` in cmake. (You have to do this for both, opensim-core and opensim-core-dependencies).
-
-2. **Build type**:
-
-    * You can change the debug type by changing the --config value in cmake. The values allowed are:
+    * You can change the debug type by setting the `-d` flag value. The values allowed are:
         * **Debug:** debugger symbols. No optimizations (more than 10x slower). Library names end with _d.
         * **Release:** No debugger symbols. Optimized.
         * **RelWithDebInfo:** Debugger symbols. Optimized. Bigger but not slower than Release. Choose this if unsure.
         * **MinSizeRel:** Minimum size. Optimized.
 
+    * The default value is `Release`.
+
+    * Example: `& 'opensim-windows-build-script.ps1' -d Release`
+
     * Note: The same build type should be used for opensim-core and opensim-core-dependencies to avoid mysterious errors.
+
+2. **Number of jobs (threads)**:
+
+    * You can change the number of jobs used to build by setting the `-j` flag value. The values allowed are integer numbers >=1.
+
+    * The default value is `4`.
+
+    * Example: `& 'opensim-windows-build-script.ps1' -j 4`
+
+3. **Casadi/Tropter**:
+
+    * You can disable Moco build by setting the `-s` flag. This flag takes no arguments.
+
+    * Example: `& 'opensim-windows-build-script.ps1' -s`
+
+4. **Branch name (for developers)**:
+
+    * You can specify the opensim-core branch and the opensim-gui branch you want to clone by setting the `-c` and `-g` flags respectively.
+
+    * The default values are `main` for opensim-core and `master` for opensim-gui.
+
+    * Example: `& 'opensim-windows-build-script.ps1' -c main -g master`
 
 ### Troubleshooting:
 
@@ -95,6 +117,8 @@ Note: Tested on Ubuntu 18.04, 20.04 and 22.04, and Debian 10 and 11. These instr
 
     * Example: `./opensim-linux-build-script.sh -dRelease`
 
+    * Note: The same build type should be used for opensim-core and opensim-core-dependencies to avoid mysterious errors.
+
 2. **Number of jobs (threads) used to build**:
 
     * You can change the number of jobs used to build by setting the `-j` flag value. The values allowed are integer numbers >=1.
@@ -108,6 +132,14 @@ Note: Tested on Ubuntu 18.04, 20.04 and 22.04, and Debian 10 and 11. These instr
     * You can disable Moco build by setting the `-s` flag. This flag takes no arguments.
 
     * Example: `./opensim-linux-build-script.sh -s`
+
+4. **Branch name (for developers)**:
+
+    * You can specify the opensim-core branch and the opensim-gui branch you want to clone by setting the `-c` and `-g` flags respectively.
+
+    * The default values are `main` for opensim-core and `master` for opensim-gui.
+
+    * Example: `./opensim-core-linux-build-script.sh -cmain -gmaster`
 
 
 ### Troubleshooting:
@@ -181,6 +213,8 @@ Note: Tested on MacOS 11 (Big Sur). These instructions should work for other Mac
 
     * Example: `./opensim-macos-build-script.sh -dRelease`
 
+    * Note: The same build type should be used for opensim-core and opensim-core-dependencies to avoid mysterious errors.
+
 2. **Number of jobs (threads) used to build**:
 
     * You can change the number of jobs used to build by setting the `-j` flag value. The values allowed are integer numbers >=1.
@@ -194,6 +228,14 @@ Note: Tested on MacOS 11 (Big Sur). These instructions should work for other Mac
     * You can disable Moco build by setting the `-s` flag. This flag takes no arguments.
 
     * Example: `./opensim-macos-build-script.sh -s`
+
+4. **Branch name (for developers)**:
+
+    * You can specify the opensim-core branch and the opensim-gui branch you want to clone by setting the `-c` and `-g` flags respectively.
+
+    * The default values are `main` for opensim-core and `master` for opensim-gui.
+
+    * Example: `./opensim-core-linux-build-script.sh -cmain -gmaster`
 
 ### Troubleshooting:
 
