@@ -67,9 +67,9 @@ Note: Tested on Windows 10 and Windows 11.
 
     * You can specify the opensim-core branch and the opensim-gui branch you want to clone by setting the `-c` and `-g` flags respectively.
 
-    * The default values are `main` for opensim-core and `master` for opensim-gui.
+    * The default values are `main` for both opensim-core and opensim-gui.
 
-    * Example: `& 'opensim-windows-build-script.ps1' -c main -g master`
+    * Example: `& 'opensim-windows-build-script.ps1' -c main -g main`
 
 ### Troubleshooting:
 
@@ -137,9 +137,9 @@ Note: Tested on Ubuntu 18.04, 20.04 and 22.04, and Debian 10 and 11. These instr
 
     * You can specify the opensim-core branch and the opensim-gui branch you want to clone by setting the `-c` and `-g` flags respectively.
 
-    * The default values are `main` for opensim-core and `master` for opensim-gui.
+    * The default values are `main` for both opensim-core and opensim-gui.
 
-    * Example: `./opensim-linux-build-script.sh -cmain -gmaster`
+    * Example: `./opensim-linux-build-script.sh -cmain -gmain`
 
 
 ### Troubleshooting:
@@ -233,9 +233,9 @@ Note: Tested on MacOS 11 (Big Sur). These instructions should work for other Mac
 
     * You can specify the opensim-core branch and the opensim-gui branch you want to clone by setting the `-c` and `-g` flags respectively.
 
-    * The default values are `main` for opensim-core and `master` for opensim-gui.
+    * The default values are `main` for both opensim-core and opensim-gui.
 
-    * Example: `./opensim-macos-build-script.sh -cmain -gmaster`
+    * Example: `./opensim-macos-build-script.sh -cmain -gmain`
 
 ### Troubleshooting:
 
