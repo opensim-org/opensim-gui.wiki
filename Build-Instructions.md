@@ -25,7 +25,7 @@ Note: Tested on Windows 10 and Windows 11. These instructions should work for ot
 
 Note: Tested on Windows 10 and Windows 11.
 
-1. Download the build script from [here](https://gist.github.com/AlbertoCasasOrtiz/f54a321faf2a4f2a04fb99e5d579a6f0).
+1. Download the build script from [here](https://github.com/opensim-org/opensim-gui/blob/main/scripts/build/opensim-gui-windows-build-script.ps1).
 
 2. Open Windows PowerShell as Administrator and execute the script as follows:
 
@@ -95,7 +95,7 @@ Note: Tested on Ubuntu 18.04, 20.04 and 22.04, and Debian 10 and 11. These instr
 
 ### Build Instructions:
 
-1. Download the build script from [here](https://gist.github.com/AlbertoCasasOrtiz/6e4dce4cb8448e4989e33dae741df948).
+1. Download the build script from [here](https://github.com/opensim-org/opensim-gui/blob/main/scripts/build/opensim-gui-linux-build-script.sh).
 
 2. Open the terminal and execute the script as follows:
 
@@ -201,7 +201,7 @@ Note: Tested on MacOS 11 (Big Sur). These instructions should work for other Mac
 
 ### Build Instructions:
 
-1. Download the build script from [here](https://gist.github.com/AlbertoCasasOrtiz/ac56f095ede9094e1c58b1c1baadc89c).
+1. Download the build script from [here](https://github.com/opensim-org/opensim-gui/blob/main/scripts/build/opensim-gui-macos-build-script.sh).
 
 2. Open the terminal and execute the script as follows:
 
